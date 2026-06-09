@@ -25,6 +25,7 @@ public class Springboot1Application implements CommandLineRunner {
 
 	public static void main(String[] args) {
 		SpringApplication.run(Springboot1Application.class, args);
+		System.out.println("hello");
 
 	}
 	@Override
