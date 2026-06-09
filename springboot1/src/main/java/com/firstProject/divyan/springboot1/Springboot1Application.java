@@ -7,6 +7,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class Springboot1Application implements CommandLineRunner {
+	 NotificationService notificationServiceObj;
+
+
+	public Springboot1Application(NotificationService notificationServiceObj ){//Construction DI --dependency injection 
+		this.notificationServiceObj= notificationServiceObj;
+	}
 	@Autowired   // <-- Tells Spring to automatically inject the bean instance here
 	
 	 paymentService paymentServiceobj;
@@ -14,6 +20,8 @@ public class Springboot1Application implements CommandLineRunner {
 	 @Autowired   // <-- Tells Spring to automatically inject the bean instance here
 	
 	 paymentService paymentServiceobj1;
+	 
+	
 
 	public static void main(String[] args) {
 		SpringApplication.run(Springboot1Application.class, args);
@@ -27,6 +35,11 @@ public class Springboot1Application implements CommandLineRunner {
 
 		paymentServiceobj.pay();
 		paymentServiceobj1.pay();
+
+		//notificationServiceObj= new SmsNotificationService();
+		notificationServiceObj.send("hello");
+
+		
 	}
 
 }
